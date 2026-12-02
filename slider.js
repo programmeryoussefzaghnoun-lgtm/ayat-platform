@@ -1,5 +1,5 @@
 /* ============================================================
-   منصة آيات التعليمية — سلايدر آراء الطلاب
+   منصة آيات التعليمية — سلايدر آراء الطلاب (محسّن)
    ============================================================ */
 
 (function () {
@@ -12,6 +12,7 @@
 
   var cards = [].slice.call(track.children);
   var timer;
+  var isRTL = getComputedStyle(track).direction === "rtl";
 
   function perView() {
     if (!cards[0]) return 1;
@@ -26,12 +27,15 @@
   }
 
   function current() {
-    var tr = track.getBoundingClientRect().right;
+    var trackRect = track.getBoundingClientRect();
+    var refEdge = isRTL ? trackRect.right : trackRect.left;
     var best = 0;
     var dist = Infinity;
 
     cards.forEach(function (card, i) {
-      var x = Math.abs(card.getBoundingClientRect().right - tr);
+      var cardRect = card.getBoundingClientRect();
+      var cardEdge = isRTL ? cardRect.right : cardRect.left;
+      var x = Math.abs(cardEdge - refEdge);
       if (x < dist) {
         dist = x;
         best = i;
@@ -43,10 +47,12 @@
 
   function go(index) {
     index = Math.max(0, Math.min(pages() - 1, index));
-    cards[index].scrollIntoView({
+    var card = cards[index];
+    if (!card) return;
+    var target = card.offsetLeft - track.offsetLeft;
+    track.scrollTo({
+      left: target,
       behavior: "smooth",
-      block: "nearest",
-      inline: "start",
     });
   }
 
@@ -57,9 +63,7 @@
       dot.className = "dot";
       dot.setAttribute("aria-label", "الانتقال إلى الرأي " + (i + 1));
       (function (n) {
-        dot.onclick = function () {
-          go(n);
-        };
+        dot.onclick = function () { go(n); };
       })(i);
       dotsEl.appendChild(dot);
     }
@@ -76,26 +80,12 @@
   var nextBtn = document.getElementById("next");
   var prevBtn = document.getElementById("prev");
 
-  if (nextBtn) {
-    nextBtn.onclick = function () {
-      go(current() + 1);
-    };
-  }
-  if (prevBtn) {
-    prevBtn.onclick = function () {
-      go(current() - 1);
-    };
-  }
+  if (nextBtn) nextBtn.onclick = function () { go(current() + 1); };
+  if (prevBtn) prevBtn.onclick = function () { go(current() - 1); };
 
   track.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      go(current() + 1);
-    }
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      go(current() - 1);
-    }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(current() + 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(current() - 1); }
   });
 
   track.addEventListener("scroll", function () {
