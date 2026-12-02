@@ -1,11 +1,14 @@
 /* ============================================================
    منصة آيات التعليمية — إضافات
-   البحث الفعّال + إزالة أي خلفية أو ظل عن الشعار
+   البحث الفعّال + إزالة أي خلفية أو ظل عن الشعار (حل جذري)
    ============================================================ */
 
 /* ===== 1. الشعار — بدون خلفية وبدون ظل نهائياً ===== */
+.brand, 
 .brand-badge {
   background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
   box-shadow: none !important;
   border: none !important;
   padding: 0 !important;
@@ -14,20 +17,29 @@
 }
 
 .brand-img {
-  display: block;
-  width: 160px;
-  height: auto;
-  max-height: 75px;
-  object-fit: contain;
-  background: transparent !important; /* ضمان شفافية الخلفية */
-  box-shadow: none !important;        /* إزالة أي ظل عن الصورة نفسها */
+  display: block !important;
+  width: 160px !important;
+  height: auto !important;
+  max-height: 75px !important;
+  object-fit: contain !important;
+  background: transparent !important; 
+  box-shadow: none !important;        
   border: none !important;
+  
+  /* السر هنا: إزالة أي لون أبيض أو رمادي فاتح قد يكون في حواف الصورة */
+  mix-blend-mode: multiply; 
+}
+
+/* إذا كان الوضع داكناً، نغير طريقة الدمج لتجنب اختفاء الشعار */
+[data-theme="dark"] .brand-img {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 0 1px rgba(255,255,255,0.2)); /* لمسة خفيفة جداً للوضع الداكن فقط */
 }
 
 @media (max-width: 460px) {
   .brand-img {
-    width: 130px;
-    max-height: 60px;
+    width: 130px !important;
+    max-height: 60px !important;
   }
 }
 
