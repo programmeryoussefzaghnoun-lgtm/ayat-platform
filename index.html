@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="responsive.css">
 <link rel="stylesheet" href="dark-mode.css">
+<link rel="stylesheet" href="features.css">
 </head>
 <body>
 
@@ -87,7 +88,7 @@
   <div class="wrap">
     <a href="#" class="brand" aria-label="منصة آيات التعليمية - الرئيسية">
       <span class="brand-badge">
-        <img src="logo.png" alt="شعار منصة آيات التعليمية" class="brand-img">
+        <img src="logo.png" alt="منصة آيات التعليمية" class="brand-img" width="64" height="64" loading="eager">
       </span>
     </a>
     <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
@@ -96,10 +97,10 @@
         <li class="dropdown">
           <a href="#" id="coursesToggle" aria-haspopup="true">الدورات <svg class="caret" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4z"/></svg></a>
           <ul class="dropdown-menu">
-            <li><a href="#">القرآن الكريم والتجويد</a></li>
-            <li><a href="#">اللغة العربية للأطفال</a></li>
-            <li><a href="#">العربية لغير الناطقين بها</a></li>
-            <li><a href="#">التربية الإسلامية</a></li>
+            <li><a href="#courses">القرآن الكريم والتجويد</a></li>
+            <li><a href="#courses">اللغة العربية للأطفال</a></li>
+            <li><a href="#courses">العربية لغير الناطقين بها</a></li>
+            <li><a href="#courses">التربية الإسلامية</a></li>
           </ul>
         </li>
         <li><a href="#">معلمونا</a></li>
@@ -115,7 +116,7 @@
     </form>
 
     <!-- زر الوضع الداكن -->
-    <button class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الداكن" aria-pressed="false">
+    <button class="theme-btn" id="themeBtn" aria-label="التبديل إلى الوضع الداكن" aria-pressed="false">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>
       </svg>
@@ -359,5 +360,6 @@
 <!-- ملفات JS -->
 <script src="main.js"></script>
 <script src="slider.js"></script>
+<script src="features.js" defer></script>
 </body>
 </html>
