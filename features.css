@@ -1,15 +1,27 @@
 /* ============================================================
    منصة آيات التعليمية — إضافات
-   البحث الفعّال (بدون تغيير شكل الوجو)
+   البحث الفعّال + إزالة أي خلفية أو ظل عن الشعار
    ============================================================ */
 
-/* ===== 1. الوجو — كما هو بشكله الأصلي ===== */
+/* ===== 1. الشعار — بدون خلفية وبدون ظل نهائياً ===== */
+.brand-badge {
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
 .brand-img {
   display: block;
   width: 160px;
   height: auto;
   max-height: 75px;
   object-fit: contain;
+  background: transparent !important; /* ضمان شفافية الخلفية */
+  box-shadow: none !important;        /* إزالة أي ظل عن الصورة نفسها */
+  border: none !important;
 }
 
 @media (max-width: 460px) {
