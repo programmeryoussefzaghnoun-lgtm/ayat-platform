@@ -26,14 +26,13 @@
   box-shadow: none !important;        
   border: none !important;
   
-  /* السر هنا: إزالة أي لون أبيض أو رمادي فاتح قد يكون في حواف الصورة */
+  /* السر هنا: دمج الصورة مع الخلفية لإخفاء اللون الأبيض/الظل */
   mix-blend-mode: multiply; 
 }
 
-/* إذا كان الوضع داكناً، نغير طريقة الدمج لتجنب اختفاء الشعار */
+/* في الوضع الداكن، نلغي الدمج لأن الخلفية داكنة */
 [data-theme="dark"] .brand-img {
   mix-blend-mode: normal;
-  filter: drop-shadow(0 0 1px rgba(255,255,255,0.2)); /* لمسة خفيفة جداً للوضع الداكن فقط */
 }
 
 @media (max-width: 460px) {
