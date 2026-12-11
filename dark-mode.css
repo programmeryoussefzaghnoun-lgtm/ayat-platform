@@ -1,0 +1,184 @@
+/* ============================================================
+   منصة آيات التعليمية — الوضع الداكن الاحترافي
+   لا يغيّر أي تنسيق للشاشات — فقط طبقة لونية فوق التصميم
+   ============================================================ */
+
+[data-theme="dark"]{
+  --cream-50:#0e1a14;
+  --cream-100:#0a1410;
+  --cream-200:#132420;
+  --cream-300:#1c332c;
+  --ink:#e8e4d8;
+  --ink-soft:#a8b0a8;
+
+  --green-900:#04180f;
+  --green-800:#062619;
+  --green-700:#0a3a25;
+  --green-600:#0e4d32;
+
+  --shadow:0 10px 30px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35);
+  --gold-grad:linear-gradient(180deg,#f4d67e 0%,#d9a83e 45%,#a9781f 100%);
+  color-scheme:dark;
+}
+
+/* ===== الأساس ===== */
+[data-theme="dark"] body{background:#0a1410;color:var(--ink)}
+[data-theme="dark"] body::before{background:#062619}
+
+/* ===== Topbar ===== */
+[data-theme="dark"] .topbar{
+  background:linear-gradient(160deg,#0a3a25 0%,#062619 60%,#04180f 100%);
+}
+
+/* ===== Header ===== */
+[data-theme="dark"] .header{
+  background:rgba(10,20,16,.92);
+  border-bottom-color:rgba(212,164,62,.35);
+}
+[data-theme="dark"] .brand-badge{
+  background:radial-gradient(ellipse at 50% 40%,#1c332c 0%,#0e1e18 70%);
+  box-shadow:0 8px 24px rgba(0,0,0,.5);
+}
+
+/* ===== Nav ===== */
+[data-theme="dark"] .nav a{color:#d8dccf}
+[data-theme="dark"] .nav a:hover,
+[data-theme="dark"] .nav a.active{color:var(--gold-300)}
+[data-theme="dark"] .dropdown-menu{
+  background:#132420;
+  border-top-color:var(--gold-500);
+  box-shadow:0 14px 30px rgba(0,0,0,.5);
+}
+[data-theme="dark"] .dropdown-menu a{color:#d8dccf}
+[data-theme="dark"] .dropdown-menu a:hover{
+  background:#1c332c;
+  color:var(--gold-300);
+}
+
+/* ===== Search ===== */
+[data-theme="dark"] .search{
+  background:#132420;
+  border-color:#1c332c;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.3);
+}
+[data-theme="dark"] .search input{color:#e8e4d8}
+[data-theme="dark"] .search input::placeholder{color:#7d887e}
+[data-theme="dark"] .search button{color:#e8e4d8}
+
+/* ===== Hero ===== */
+[data-theme="dark"] .hero{
+  background:
+    radial-gradient(ellipse 60% 70% at 75% 40%,#132420 0%,rgba(19,36,32,0) 70%),
+    linear-gradient(180deg,#0e1a14 0%,#0a1410 100%);
+}
+[data-theme="dark"] .hero h1{
+  color:var(--gold-300);
+  text-shadow:0 2px 0 rgba(0,0,0,.5);
+}
+[data-theme="dark"] .hero .sub{color:#e8e4d8}
+[data-theme="dark"] .badge{
+  background:radial-gradient(circle at 50% 35%,#1c332c 0%,#0e1e18 70%);
+  border-color:rgba(212,164,62,.5);
+}
+[data-theme="dark"] .badge span{color:#e8e4d8}
+[data-theme="dark"] .badge .ic{color:var(--gold-300)}
+[data-theme="dark"] .hero .sub{color:#c9cfc6}
+[data-theme="dark"] .script-note{
+  background:rgba(14,26,20,.92);
+  box-shadow:0 10px 28px rgba(0,0,0,.5);
+}
+[data-theme="dark"] .script-note p{color:var(--gold-300)}
+[data-theme="dark"] .hero-wave path:first-child{fill:#0e1a14}
+
+/* ===== Features ===== */
+[data-theme="dark"] .features{background:#0e1a14}
+[data-theme="dark"] .feat{
+  background:linear-gradient(180deg,#132420,#0e1e18);
+  border-color:rgba(212,164,62,.25);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-theme="dark"] .feat h3{color:#e8e4d8}
+[data-theme="dark"] .feat-ic{background:#0e1e18;border-color:rgba(212,164,62,.35);color:var(--gold-300)}
+
+/* ===== Bottom ===== */
+[data-theme="dark"] .bottom{background:#0e1a14}
+[data-theme="dark"] .testi{
+  background:#132420;
+  border-color:rgba(212,164,62,.3);
+}
+[data-theme="dark"] .t-card{
+  background:#0e1e18;
+  border-color:rgba(212,164,62,.25);
+}
+[data-theme="dark"] .t-card p{color:#b8c0b8}
+[data-theme="dark"] .t-card b{color:var(--gold-300)}
+
+/* أزرار التنقل (السلايدر) */
+[data-theme="dark"] .arrow{
+  background:#132420;
+  border-color:#1c332c;
+  box-shadow:0 3px 8px rgba(0,0,0,.4);
+}
+[data-theme="dark"] .arrow{color:#e8e4d8}
+[data-theme="dark"] .arrow:hover{background:var(--gold-500)}
+[data-theme="dark"] .arrow:hover{color:#0a1410}
+
+/* النقاط */
+[data-theme="dark"] .dot{background:#1c332c}
+[data-theme="dark"] .dot.on{background:var(--gold-400)}
+
+/* ===== Footer ===== */
+[data-theme="dark"] .footer{
+  background:linear-gradient(160deg,#04180f 0%,#062619 60%,#04180f 100%);
+}
+[data-theme="dark"] .footer-wave{background:#0e1a14}
+[data-theme="dark"] .footer-wave path:first-child{fill:#0a1410}
+[data-theme="dark"] .copy{color:rgba(255,255,255,.75)}
+
+/* ===== زر واتساب العائم ===== */
+[data-theme="dark"] .wa-float{border-color:#0a1410}
+
+/* ===== الجوال ===== */
+@media (max-width:980px){
+  [data-theme="dark"] .nav{
+    background:var(--cream-50);
+    border-bottom-color:var(--gold-500);
+    box-shadow:0 14px 30px rgba(0,0,0,.6);
+  }
+  [data-theme="dark"] .nav a{border-bottom-color:#1c332c}
+  [data-theme="dark"] .dropdown-menu{background:#0e1e18}
+  [data-theme="dark"] .dropdown-menu a:hover{background:#132420}
+}
+
+/* ============================================================
+   زر التبديل
+   ============================================================ */
+.theme-btn{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  border:1px solid rgba(212,164,62,.45);
+  background:#fff;
+  color:var(--green-800);
+  margin-inline-start:8px;
+  flex-shrink:0;
+  transition:background .25s,color .25s,transform .2s;
+  box-shadow:var(--shadow);
+}
+.theme-btn:hover{transform:translateY(-2px)}
+.theme-btn svg{width:20px;height:20px;transition:opacity .25s,transform .3s}
+.theme-btn .icon-sun{display:none}
+
+[data-theme="dark"] .theme-btn{
+  background:#132420;
+  border-color:rgba(212,164,62,.55);
+  color:var(--gold-300);
+}
+[data-theme="dark"] .theme-btn .icon-moon{display:none}
+[data-theme="dark"] .theme-btn .icon-sun{display:block}
+
+@media (max-width:980px){
+  .theme-btn{margin-inline-start:auto}
+}
